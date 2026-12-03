@@ -28,7 +28,7 @@ addSlide(`
           <span style="font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; font-size: clamp(2.2rem, calc(3.6 * var(--vw)), 3rem); color: var(--accent); line-height: 1;">02</span>
           <div>
             <h3 style="font-size: clamp(1.4rem, calc(2.2 * var(--vw)), 1.9rem); font-weight: 800; letter-spacing: -0.025em; color: var(--ink); line-height: 1.1;">통금 22:00</h3>
-            <p style="font-size: clamp(0.95rem, calc(1.2 * var(--vw)), 1.1rem); color: var(--text-dim); line-height: 1.55; margin-top: 6px;">밤 10시 이전 입실 필수. 외박은 금요일·토요일 밤만 가능(평일·일요일 밤 불가). 지정 여행사 예약 후 그 주 목요일까지 신청해 승인받아야 합니다.</p>
+            <p style="font-size: clamp(0.95rem, calc(1.2 * var(--vw)), 1.1rem); color: var(--text-dim); line-height: 1.55; margin-top: 6px;">밤 10시 이전 입실 필수. <b style="color: var(--warning);">외박은 금지</b>입니다(주말 포함 모든 날).</p>
           </div>
         </li>
 

@@ -6,10 +6,10 @@ addSlide(`
   <div class="slide-inner">
     <div class="rw-head">
       <div>
-        <div class="kicker r d1">Living Rules · Overnight Pass</div>
-        <h2 class="r d2">생활 규칙 &amp; 외박 신청.</h2>
+        <div class="kicker r d1">Living Rules · No Overnight Stay</div>
+        <h2 class="r d2">생활 규칙 &amp; 외박 금지.</h2>
       </div>
-      <p class="lead r d3">통금 22:00 · 외박은 금·토요일 밤만 · 사전 신청 · 승인 필수</p>
+      <p class="lead r d3">통금 22:00 · <b style="color:#b91c1c;">외박 금지</b> · 매일 밤 기숙사 입실</p>
     </div>
 
     <div class="rw-body">
@@ -20,9 +20,7 @@ addSlide(`
           <ul>
             <li>· 통금 <b>밤 10시</b> (주중·주말 동일)</li>
             <li>· 당일 투어는 통금 전 입실</li>
-            <li>· <b>외박은 금·토요일 밤만</b> (평일·일요일 밤 불가)</li>
-            <li>· <b>지정 여행사</b>(CEBUBU · HIS Cebu) 예약 필수</li>
-            <li>· 신청은 <b>그 주 목요일까지</b> · 승인 후 외박 → 우측 매뉴얼</li>
+            <li>· <b style="color:#b91c1c;">외박 금지</b> (주말 포함 모든 날)</li>
           </ul>
         </div>
         <div class="rw-rule">
@@ -44,31 +42,18 @@ addSlide(`
         </div>
       </div>
 
-      <!-- RIGHT: Overnight pass (Travel Waiver) manual -->
-      <div class="rw-waiver r d4">
-        <div class="rw-waiver-head">
-          <span class="rw-badge"><span class="pic pic-book-open"></span> 매뉴얼</span>
-          <h3>외박 신청 방법</h3>
-          <p><b>금~토 · 토~일 밤만</b> 가능. 지정 여행사 예약 → 학생 포털 Travel Waiver 신청 → <b>승인</b> 후 외박 가능. 신청은 <b>그 주 목요일까지</b>(필리핀 시간).</p>
+      <!-- RIGHT: 외박 금지 안내 -->
+      <div class="rw-ban r d4">
+        <div class="rw-ban-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(5.4 5.4) scale(0.55)"><path d="M2 20v-8h20v8"/><path d="M2 12V5"/><path d="M22 12v-3a2 2 0 0 0-2-2H10v5"/><circle cx="6" cy="9" r="2"/><path d="M2 17h20"/></g><circle cx="12" cy="12" r="10.5"/><line x1="4.6" y1="4.6" x2="19.4" y2="19.4"/></svg>
         </div>
-        <div class="rw-steps">
-          <div class="rw-step">
-            <div class="rw-step-num">1</div>
-            <div class="rw-step-img" style="background-image: url('../assets/life-guide/travel-waiver-2-requests.png');"></div>
-            <div class="rw-step-cap">
-              <b>Home → Requests → Travel Waiver "+ New request"</b>
-              <span>lcic-campus.com/login 로그인 후 Requests 화면에서 신청</span>
-            </div>
-          </div>
-          <div class="rw-step">
-            <div class="rw-step-num">2</div>
-            <div class="rw-step-img" style="background-image: url('../assets/life-guide/travel-waiver-3-form.png');"></div>
-            <div class="rw-step-cap">
-              <b>여행 정보 입력 후 Submit request</b>
-              <span>기간 · 동행자 · 여행사 · 호텔 · 첨부(PDF·사진)</span>
-            </div>
-          </div>
-        </div>
+        <div class="rw-ban-en">No Overnight Stay</div>
+        <div class="rw-ban-title">외박 금지</div>
+        <p class="rw-ban-sub">연수 기간 동안 <b>외박은 허용되지 않습니다.</b></p>
+        <ul class="rw-ban-list">
+          <li><span class="x">✕</span>금·토요일, 주말을 포함한 <b>모든 날 외박 불가</b></li>
+          <li><span class="o">✓</span>당일 외출·투어는 <b>밤 10시 전</b> 기숙사 입실</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -123,76 +108,46 @@ addSlide(`
     .rules-waiver .rw-rule-warn ul li { color: #78350f; }
     .rules-waiver .rw-warn { color: #b91c1c !important; font-weight: 700; }
 
-    .rules-waiver .rw-waiver {
-      background: linear-gradient(180deg, #eef4fc 0%, #fff 100%);
-      border: 1px solid rgba(37, 99, 235, 0.18);
-      padding: clamp(1.2rem, calc(2 * var(--vw)), 1.6rem);
-      display: flex; flex-direction: column; gap: 14px;
-      box-shadow: 0 8px 24px -12px rgba(37, 99, 235, 0.18);
-      min-height: 0;
-    }
-    .rules-waiver .rw-waiver-head { display: flex; flex-direction: column; gap: 8px; }
-    .rules-waiver .rw-badge {
-      display: inline-block; align-self: flex-start;
-      padding: 4px 10px;
-      background: #2563eb; color: #fff;
-      font-size: 0.7rem; letter-spacing: 0.1em; font-weight: 800; text-transform: uppercase;
-      border-radius: 4px;
-    }
-    .rules-waiver .rw-waiver-head h3 {
-      font-family: 'Fraunces', serif; font-style: italic; font-weight: 500;
-      font-size: clamp(1.3rem, calc(2 * var(--vw)), 1.7rem); color: #0f1a30; letter-spacing: -0.02em;
-    }
-    .rules-waiver .rw-waiver-head p {
-      font-size: 0.82rem; color: #374151; line-height: 1.5;
-    }
-
-    .rules-waiver .rw-steps {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: clamp(0.8rem, calc(1.4 * var(--vw)), 1.2rem);
-      flex: 1;
-      min-height: 0;
-    }
-    .rules-waiver .rw-step {
+    .rules-waiver .rw-ban {
       position: relative;
-      background: #fff;
-      border: 1px solid rgba(37, 99, 235, 0.15);
-      border-radius: 8px;
-      padding: 10px;
-      display: flex; flex-direction: column; gap: 8px;
+      background: linear-gradient(180deg, #fff5f5 0%, #fff 100%);
+      border: 3px solid #dc2626;
+      border-radius: 10px;
+      padding: clamp(1.2rem, calc(2.4 * var(--vw)), 2rem);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      gap: clamp(0.5rem, calc(1.2 * var(--vh)), 0.9rem);
+      box-shadow: 0 14px 32px -16px rgba(220, 38, 38, 0.45);
       min-height: 0; min-width: 0;
-      box-shadow: 0 6px 16px -10px rgba(37, 99, 235, 0.2);
     }
-    .rules-waiver .rw-step-num {
-      position: absolute; top: -12px; left: 10px;
-      width: 28px; height: 28px;
-      background: #2563eb; color: #fff;
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Fraunces', serif; font-style: italic; font-weight: 600;
-      font-size: 1rem;
-      border-radius: 50%;
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3), 0 0 0 3px #fff;
+    .rules-waiver .rw-ban-icon {
+      width: clamp(64px, calc(8 * var(--vw)), 110px); height: clamp(64px, calc(8 * var(--vw)), 110px);
+      color: #dc2626;
     }
-    .rules-waiver .rw-step-img {
-      flex: 1;
-      background-size: contain;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-color: #f8fafc;
-      border: 1px solid #e5e7eb;
-      border-radius: 4px;
-      min-height: 0;
+    .rules-waiver .rw-ban-icon svg { width: 100%; height: 100%; display: block; }
+    .rules-waiver .rw-ban-en {
+      font-family: 'Fraunces', serif; font-style: italic; font-weight: 500;
+      font-size: clamp(1rem, calc(1.6 * var(--vw)), 1.35rem); color: #b91c1c; letter-spacing: 0.02em;
     }
-    .rules-waiver .rw-step-cap {
-      display: flex; flex-direction: column; gap: 2px;
-      padding: 4px 2px 2px;
+    .rules-waiver .rw-ban-title {
+      font-size: clamp(3rem, calc(7.2 * var(--vw)), 6rem); font-weight: 900; line-height: 1;
+      letter-spacing: -0.03em; color: #fff;
+      background: #dc2626; padding: 0.12em 0.4em 0.16em; border-radius: 8px;
+      box-shadow: 0 10px 24px -10px rgba(220, 38, 38, 0.6);
     }
-    .rules-waiver .rw-step-cap b {
-      font-size: 0.8rem; font-weight: 800; color: var(--ink); line-height: 1.3;
+    .rules-waiver .rw-ban-sub {
+      font-size: clamp(1rem, calc(1.5 * var(--vw)), 1.3rem); color: #7f1d1d; font-weight: 600; line-height: 1.45;
     }
-    .rules-waiver .rw-step-cap span {
-      font-size: 0.72rem; color: var(--text-dim); line-height: 1.4;
+    .rules-waiver .rw-ban-sub b { font-weight: 900; }
+    .rules-waiver .rw-ban-list {
+      list-style: none; padding: 0; margin: 0;
+      display: flex; flex-direction: column; gap: 6px; text-align: left;
+      font-size: clamp(0.85rem, calc(1.1 * var(--vw)), 1rem); color: #374151; line-height: 1.45;
+      border-top: 1px dashed rgba(220, 38, 38, 0.35); padding-top: clamp(0.5rem, calc(1.2 * var(--vh)), 0.9rem);
     }
+    .rules-waiver .rw-ban-list li { display: flex; gap: 8px; align-items: baseline; }
+    .rules-waiver .rw-ban-list .x { color: #dc2626; font-weight: 900; flex: none; }
+    .rules-waiver .rw-ban-list .o { color: #047857; font-weight: 900; flex: none; }
+    .rules-waiver .rw-ban-list b { color: var(--ink); }
   </style>
 </section>
 `);
