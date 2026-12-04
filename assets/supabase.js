@@ -1,4 +1,5 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+// 정확한 버전으로 고정한다 — "@2" 는 CDN 이 새 버전을 내놓는 대로 관리자 화면에서 바로 돈다(2026-12-04 보안 점검).
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
 
 export const SUPABASE_URL = "https://cedienlogevuhgqmcgph.supabase.co";
 

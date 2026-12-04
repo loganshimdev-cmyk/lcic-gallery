@@ -15,8 +15,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # 사이트 파일만 올린다 — scripts(키·SQL)·docs·설정 문서(*.md)는 웹에 내보내지 않는다(2026-12-04 보안 점검).
+      # 전에는 저장소 전체('.')를 올려 lcic-campus.com/scripts/… 로 스크립트·SQL 이 그대로 받아졌다.
+      - name: Collect site files
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git' --exclude='.github' --exclude='_site' --exclude='scripts/' --exclude='docs/' --exclude='*.md' --exclude='*.sql' ./ _site/
+          test -f _site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
       - id: deployment
         uses: actions/deploy-pages@v4

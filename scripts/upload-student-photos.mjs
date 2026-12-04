@@ -9,8 +9,13 @@ const execFileAsync = promisify(execFile);
 
 // ── Config ──────────────────────────────────────────────
 const SUPABASE_URL = "https://rzsmcysgijeshiiuyqjn.supabase.co";
-const SERVICE_ROLE_KEY =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ6c21jeXNnaWplc2hpaXV5cWpuIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3NTA1MTMyOCwiZXhwIjoyMDkwNjI3MzI4fQ.yTzO6Inb9o1re6O83hK2eIjqvpJ1q9n2TnlwcHfZh_4";
+// 서버 키는 저장소에 두지 않는다(공개 저장소 — 2026-12-04 보안 점검에서 키가 웹에서도 받아지는 것을 확인).
+// 쓸 때만 환경변수로 넣는다:  SYDNEY_SERVICE_ROLE_KEY=... node scripts/upload-student-photos.mjs
+const SERVICE_ROLE_KEY = process.env.SYDNEY_SERVICE_ROLE_KEY;
+if (!SERVICE_ROLE_KEY) {
+  console.error("SYDNEY_SERVICE_ROLE_KEY 환경변수가 필요합니다.");
+  process.exit(1);
+}
 
 const BUCKET = "lcic-gallery";
 const STORAGE_PREFIX = "photos/Students_2026-01"; // destination in Supabase

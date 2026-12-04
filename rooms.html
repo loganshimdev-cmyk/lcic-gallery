@@ -449,7 +449,9 @@ function roomCard(r) {
         : `<button class="btn ghost" data-act="interest" data-id="${r.id}">👀 관심있어요</button>`;
     }
   }
-  const chatBtn = (r.chat_url && !deleted) ? `<a class="btn chat" href="${esc(r.chat_url)}" target="_blank" rel="noopener">💬 단톡방 입장</a>` : "";
+  // 단톡방 주소는 누구나 적을 수 있다 — https:// 만 링크로 만든다(javascript: 주소로 이 사이트 안에서 스크립트가 도는 것 막기, 2026-12-04 보안 점검).
+  const chatHref = String(r.chat_url || "").trim().toLowerCase().startsWith("https://") ? String(r.chat_url).trim() : "";
+  const chatBtn = (chatHref && !deleted) ? `<a class="btn chat" href="${esc(chatHref)}" target="_blank" rel="noopener noreferrer">💬 단톡방 입장</a>` : "";
   const joinable = !ADMIN && !past && !deleted && !closed && !full && !mine;
   const canChat = ADMIN || mine || myInterest;   // 쓰기=참여자·관심자(운영진 포함), 읽기는 누구나
 
