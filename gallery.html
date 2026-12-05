@@ -482,7 +482,7 @@ const photos = [
   {cat:"School Life",name:"Orientation Performance (2023)_7",src:"LCIC School Life/Orientation Performance(2023)_7.jpg"},
 ];
 
-const STORAGE = "https://rzsmcysgijeshiiuyqjn.supabase.co/storage/v1/object/public/lcic-gallery";
+const STORAGE = "/media/gallery"; // 2026-12-05 시드니 DB 에서 사이트로 옮김(웹 크기)
 const CAT_ORDER = ["Campus", "Cafeteria", "Classroom", "Clinic", "Dormitory", "Facilities", "Library", "School Life"];
 const presentCats = new Set(photos.map(p => p.cat));
 const categories = ["All", ...CAT_ORDER.filter(c => presentCats.has(c)),
