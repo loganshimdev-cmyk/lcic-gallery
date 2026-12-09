@@ -20,6 +20,7 @@ html.flow .procedure-page .pp-tips, html.flow .procedure-page .pp-tips-grid { fl
   html.flow .slide .slide-inner { padding: 56px 18px 48px; }
   html.flow .xwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; max-width: 100%; padding-bottom: 6px; }
   html.flow .xwrap > .stbl, html.flow .xwrap > .cal-grid { min-width: 700px; }
+  html.flow .campus-map-slide .xwrap > .cm-img { width: 820px; min-width: 820px; max-width: none; max-height: none; height: auto; border-radius: 12px; }
   html.flow .ph { min-height: 160px; }
   /* 머리줄: 섹션 표시와 쪽 번호가 겹치지 않게 'Chapter' 글자는 숨김 */
   html.flow .page-marker > span:first-child, html.flow .page-marker .rule { display: none; }
@@ -1553,7 +1554,7 @@ body {
   function isPhotoGrid(el){ var k = el.children; if (!k.length) return false; for (var i=0;i<k.length;i++){ var c=k[i]; var pic = c.classList.contains('ph') || c.tagName==='IMG' || /background-image/.test(c.getAttribute('style')||'') || c.querySelector('img, .ph, [style*="background-image"]');
       if (!pic || (c.textContent||'').trim().length > 40) return false; } return true; }
   function wrapWide(){
-    document.querySelectorAll('section.slide .stbl, section.slide .cal-grid').forEach(function(t){
+    document.querySelectorAll('section.slide .stbl, section.slide .cal-grid, section.slide .cm-img').forEach(function(t){
       if (t.parentElement.classList.contains('xwrap')) return;
       var w = document.createElement('div'); w.className = 'xwrap';
       var bar = document.createElement('div'); bar.className = 'xbar';
@@ -1680,6 +1681,17 @@ body {
   var t; addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(stack, 150); });
 })();
 </script>
+<style id="phone-fit-extra">
+/* 폰 가로(높이 500px 이하): 학교 주변 지도는 지도 아래에 목록, 비상연락 배너는 줄바꿈 */
+@media (max-height: 500px) {
+  html.flow .fullbleed-map .slide-inner { overflow: visible; padding: 0; }
+  html.flow .fullbleed-map .map-canvas, html.flow .fullbleed-map .map-wrap { position: relative; inset: auto; display: block; width: 100%; height: auto; max-height: none; overflow: visible; }
+  html.flow .fullbleed-map .map-canvas { padding-top: 48px; }
+  html.flow .fullbleed-map .map-canvas .map-img { width: 100%; max-height: none; }
+  html.flow .fullbleed-map .panel { position: relative; inset: auto; top: auto; right: auto; bottom: auto; width: auto; max-width: none; height: auto; margin: 0; border-radius: 0; }
+  html.flow #s-safety-health .r.d3 > div { flex-wrap: wrap; }
+}
+</style>
 </head>
 <body>
 
@@ -1713,34 +1725,36 @@ function addSlide(html){
 <script src="slides/03-promo-film.js"></script>
 <script src="slides/04-about-lcic.js"></script>
 <script src="slides/05-campus-map.js"></script>
-<script src="slides/06-curriculum.js"></script>
-<script src="slides/07-class-schedule.js"></script>
-<script src="slides/08-class-schedule-feb.js"></script>
-<script src="slides/09-attendance.js"></script>
-<script src="slides/10-procedures.js"></script>
-<script src="slides/11-calendar.js"></script>
-<script src="slides/12-certificate.js"></script>
-<script src="slides/13-overnight-waiver.js"></script>
-<script src="slides/14-alert.js"></script>
-<script src="slides/15-facility-use.js"></script>
-<script src="slides/16-dorm-life.js"></script>
-<script src="slides/17-dorm-spec.js"></script>
-<script src="slides/18-dorm-photos.js"></script>
-<script src="slides/19-cafeteria.js"></script>
-<script src="slides/20-outside-life.js"></script>
-<script src="slides/21-clinic.js"></script>
-<script src="slides/22-safety-health.js"></script>
-<script src="slides/23-cebu-prices.js"></script>
-<script src="slides/24-activities.js"></script>
-<script src="slides/25-buddy-guide.js"></script>
-<script src="slides/26-sports-1.js"></script>
-<script src="slides/27-sports-2.js"></script>
-<script src="slides/28-cultural-trips.js"></script>
-<script src="slides/29-checklist.js"></script>
-<script src="slides/30-final-reminders.js"></script>
-<script src="slides/31-center-head-greeting.js"></script>
-<script src="slides/32-qa.js"></script>
-<script src="slides/33-closing.js"></script>
+<script src="slides/06-around-campus.js"></script>
+<script src="slides/07-curriculum.js"></script>
+<script src="slides/08-class-schedule.js"></script>
+<script src="slides/09-class-schedule-feb.js"></script>
+<script src="slides/10-attendance.js"></script>
+<script src="slides/11-procedures.js"></script>
+<script src="slides/12-calendar.js"></script>
+<script src="slides/13-certificate.js"></script>
+<script src="slides/14-overnight-waiver.js"></script>
+<script src="slides/15-alert.js"></script>
+<script src="slides/16-facility-use.js"></script>
+<script src="slides/17-dorm-life.js"></script>
+<script src="slides/18-dorm-spec.js"></script>
+<script src="slides/19-dorm-photos.js"></script>
+<script src="slides/20-cafeteria.js"></script>
+<script src="slides/21-outside-life.js"></script>
+<script src="slides/22-clinic.js"></script>
+<script src="slides/23-safety-health.js"></script>
+<script src="slides/24-cebu-prices.js"></script>
+<script src="slides/25-activities.js"></script>
+<script src="slides/26-buddy-guide.js"></script>
+<script src="slides/27-sports-1.js"></script>
+<script src="slides/28-sports-2.js"></script>
+<script src="slides/29-cultural-trips.js"></script>
+<script src="slides/30-checklist.js"></script>
+<script src="slides/31-final-reminders.js"></script>
+<script src="slides/32-center-head-greeting.js"></script>
+<script src="slides/33-instagram.js"></script>
+<script src="slides/34-qa.js"></script>
+<script src="slides/35-closing.js"></script>
 <!-- ===== /슬라이드 순서 ===== -->
 
 

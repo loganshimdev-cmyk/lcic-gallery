@@ -5,7 +5,7 @@
 
 /* ----- 여기만 고치면 됩니다 ----- */
 var GATE_PASSWORD = "0201";                    // 비밀번호
-var GATE_KEY      = "lcic-ot-2027-jan-v1";     // 바꾸면 이미 들어온 사람도 다시 입력해야 합니다 (기수마다 바꾸기 권장)
+var GATE_KEY      = "lcic-ot-2027-jan-v1-0201";     // 바꾸면 이미 들어온 사람도 다시 입력해야 합니다 (기수마다 바꾸기 권장)
 var GATE_TITLE    = "LCIC 신입생 오리엔테이션";
 var GATE_MESSAGE  = "전달받으신 비밀번호를 입력해 주세요.";
 var GATE_ERROR    = "비밀번호가 올바르지 않습니다.";
